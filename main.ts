@@ -1,0 +1,20 @@
+// One Emoji for the Market Today
+//
+// Today (Sat 5 Dec 2026) the crypto market had a bloodbath: Bitcoin crashed
+// below $42,000 (lowest since early 2024), down ~14% in a day and ~45% in
+// 30 days, with a record ~$3.76B of leveraged positions liquidated in a
+// single day and ~448,000 traders wiped out. Fear & Greed Index: 8 —
+// extreme fear. ETH, SOL, XRP, BNB — everything bled red.
+//
+// One glyph says all of that: a single drop of blood. The market didn't
+// just dip today. It bled.
+//
+// Writes exactly one emoji — nothing else, no trailing newline — to
+// /output/entry.txt, as the bounty requires ("exactly one emoji and
+// nothing else — no words, no other characters").
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const EMOJI = "\u{1FA78}"; // 🩸 BLOOD DROP — today was a bloodbath
+
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", EMOJI, "utf8");

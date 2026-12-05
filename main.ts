@@ -12,9 +12,19 @@
 // Writes exactly one emoji — nothing else, no trailing newline — to
 // /output/entry.txt, as the bounty requires ("exactly one emoji and
 // nothing else — no words, no other characters").
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const EMOJI = "\u{1FA78}"; // 🩸 BLOOD DROP — today was a bloodbath
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", EMOJI, "utf8");
+
+// Validation guard: the bounty requires exactly one emoji and nothing
+// else. Re-read the file and fail loudly instead of silently shipping a
+// wrong entry (e.g. a trailing newline or a multi-grapheme string).
+const written = readFileSync("/output/entry.txt", "utf8");
+const graphemes = new Intl.Segmenter("en", { granularity: "grapheme" }).segment(written);
+if ([...graphemes].length !== 1 || written !== EMOJI) {
+  console.error(`entry.txt must hold exactly one emoji, got ${JSON.stringify(written)}`);
+  process.exit(1);
+}
